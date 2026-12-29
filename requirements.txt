@@ -1,0 +1,30 @@
+
+# Web application
+streamlit>=1.42,<2
+
+# Generative AI
+google-genai>=1.11,<2
+python-dotenv>=1,<2
+pydantic>=2,<3
+
+# Semantic RAG and machine learning
+pymupdf>=1.24,<2
+scikit-learn>=1.5,<2
+sentence-transformers>=3.3,<6
+numpy>=1.26,<3
+
+# Image processing
+Pillow>=10
+
+# PDF report generation
+reportlab>=4,<5
+
+# Data analytics and visualization
+pandas>=2,<3
+plotly>=5,<7
+
+# Automated testing
+pytest>=8,<10
+
+# Optional vector search backend
+# faiss-cpu>=1.9,<2
