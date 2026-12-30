@@ -28,3 +28,4 @@ pytest>=8,<10
 
 # Optional vector search backend
 # faiss-cpu>=1.9,<2
+supabase>=2,<3

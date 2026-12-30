@@ -7,6 +7,7 @@ import streamlit as st
 from dotenv import load_dotenv
 
 from core.ai_engine import stream as ai_stream
+from core.auth_ui import require_authentication, render_user_sidebar
 
 from core import (
     study_notes,
@@ -45,6 +46,10 @@ st.set_page_config(
     page_icon="🎓",
     layout="wide"
 )
+
+# Require a verified user before rendering the dashboard
+user = require_authentication()
+
 
 # Load existing dashboard CSS
 
@@ -106,16 +111,73 @@ with st.sidebar:
         key="nav"
     )
 
-    lang = st.selectbox(
-        "Language",
-        ["English", "Telugu"]
-    )
+    st.markdown("""
+    <style>
+    [data-testid="stSidebar"] .st-key-campus_language_card,
+    [data-testid="stSidebar"] .st-key-campus_engine_card {
+        background: linear-gradient(135deg, #151e30, #101827);
+        border: 1px solid rgba(56, 189, 248, 0.25) !important;
+        border-radius: 16px !important;
+        padding: 14px !important;
+        box-sizing: border-box;
+    }
+    [data-testid="stSidebar"] .st-key-campus_language_card [data-baseweb="select"] > div {
+        background: #0b1220;
+        border: 1px solid rgba(96, 165, 250, 0.35);
+        border-radius: 9px;
+    }
+    .campus-side-label {
+        color: #94a3b8;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        margin-bottom: 4px;
+    }
+    [data-testid="stSidebar"] .st-key-campus_engine_card {
+        height: auto !important;
+        min-height: 112px !important;
+        overflow: visible !important;
+    }
+    .campus-engine-content {
+        padding: 4px 0 16px;
+        box-sizing: border-box;
+    }
+    .campus-engine-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .campus-engine-icon {
+        flex: 0 0 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        background: linear-gradient(135deg, #0891b2, #2563eb);
+        color: white;
+        font-size: 23px;
+    }
+    .campus-engine-row > div:last-child { min-width: 0; overflow-wrap: anywhere; }
+    .campus-engine-name { color: #f1f5f9; font-size: 14px; font-weight: 700; }
+    .campus-engine-desc { color: #94a3b8; font-size: 12px; line-height: 1.5; }
+    </style>
+    """, unsafe_allow_html=True)
 
-    st.divider()
+    with st.container(border=True, key="campus_language_card"):
+        st.markdown('<div class="campus-side-label">PREFERENCES</div>', unsafe_allow_html=True)
+        lang = st.selectbox("Language", ["English", "Telugu"])
 
-    st.caption("Powered by Gemini AI")
+    with st.container(border=True, key="campus_engine_card"):
+        st.markdown(
+            '<div class="campus-engine-content"><div class="campus-side-label">AI ENGINE</div>'
+            '<div class="campus-engine-row"><div class="campus-engine-icon">✦</div>'
+            '<div><div class="campus-engine-name">Powered by Gemini AI</div>'
+            '<div class="campus-engine-desc">AI-powered academic workspace</div></div></div></div>',
+            unsafe_allow_html=True
+        )
 
-    st.caption("AI-powered academic workspace")
+# Display the authenticated user and sign-out control
+render_user_sidebar(user)
 
 # ==========================================
 # AI STREAMING ENGINE

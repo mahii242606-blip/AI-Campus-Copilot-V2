@@ -441,3 +441,341 @@ hr {
     color: #ffffff !important;
     font-weight: 600 !important;
 }
+/* ==========================================
+   EXPLORE MODULE BUTTONS
+   Cyan + Royal Blue Gradient
+========================================== */
+
+[class*="st-key-go_"] button {
+    background: linear-gradient(
+        110deg,
+        #0891b2 0%,
+        #2563eb 100%
+    ) !important;
+
+    color: #ffffff !important;
+    border: 1px solid rgba(34, 211, 238, 0.35) !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    min-height: 45px;
+
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.15);
+
+    transition: all 0.3s ease !important;
+}
+
+/* Button hover effect */
+
+[class*="st-key-go_"] button:hover {
+    background: linear-gradient(
+        110deg,
+        #06b6d4 0%,
+        #3b82f6 100%
+    ) !important;
+
+    color: #ffffff !important;
+    border-color: #22d3ee !important;
+
+    box-shadow:
+        0 0 15px rgba(6, 182, 212, 0.35),
+        0 0 25px rgba(37, 99, 235, 0.25);
+
+    transform: translateY(-2px);
+}
+
+/* Button click effect */
+
+[class*="st-key-go_"] button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   PREMIUM SIDEBAR NAVIGATION
+   Cyan + Royal Blue
+========================================= */
+
+[data-testid="stSidebar"] {
+    background: linear-gradient(
+        180deg,
+        #111827 0%,
+        #0b1120 100%
+    ) !important;
+
+    border-right: 1px solid rgba(56, 189, 248, 0.15);
+}
+
+/* Navigation width and spacing */
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    width: 100% !important;
+    gap: 6px !important;
+}
+
+/* Navigation buttons */
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    width: 100% !important;
+    min-height: 44px;
+    padding: 12px 16px !important;
+    margin: 0 !important;
+
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid transparent;
+    border-radius: 10px !important;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-sizing: border-box;
+}
+
+/* Remove visible radio circles */
+
+[data-testid="stSidebar"] [role="radiogroup"]
+label > div:first-child {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+}
+
+/* Navigation text */
+
+[data-testid="stSidebar"] [role="radiogroup"]
+label p {
+    color: #cbd5e1 !important;
+    font-size: 14px !important;
+    font-weight: 500;
+    margin: 0 !important;
+}
+
+/* Hover effect */
+
+[data-testid="stSidebar"] [role="radiogroup"]
+label:hover {
+    background: rgba(14, 165, 233, 0.12) !important;
+    border-color: rgba(56, 189, 248, 0.35);
+    transform: translateX(2px);
+}
+
+/* Selected navigation button */
+
+[data-testid="stSidebar"] [role="radiogroup"]
+label:has(input:checked) {
+
+    background: linear-gradient(
+        90deg,
+        #0891b2,
+        #2563eb
+    ) !important;
+
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 10px !important;
+
+    box-shadow: 0 4px 15px
+        rgba(37, 99, 235, 0.22);
+}
+
+/* Selected navigation text */
+
+[data-testid="stSidebar"] [role="radiogroup"]
+label:has(input:checked) p {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+/* Keyboard focus */
+
+[data-testid="stSidebar"] [role="radiogroup"]
+label:focus-within {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+
+/* Workspace heading */
+
+[data-testid="stSidebar"] [data-testid="stRadio"]
+[data-testid="stWidgetLabel"] p {
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Premium scrollbar */
+
+[data-testid="stSidebar"] * {
+    scrollbar-width: thin;
+    scrollbar-color: #334155 transparent;
+}
+
+/* =========================================
+   PREMIUM WORKSPACE OUTER CONTAINER
+========================================= */
+
+[data-testid="stSidebar"] [data-testid="stRadio"] {
+
+    background: linear-gradient(
+        145deg,
+        rgba(30, 41, 59, 0.75),
+        rgba(15, 23, 42, 0.95)
+    ) !important;
+
+    border: 1px solid rgba(139, 92, 246, 0.30);
+
+    border-radius: 18px !important;
+
+    padding: 14px !important;
+
+    margin-top: 10px;
+    margin-bottom: 16px;
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    width: 100% !important;
+
+    box-sizing: border-box;
+
+    backdrop-filter: blur(12px);
+}
+
+/* Workspace heading */
+
+[data-testid="stSidebar"] [data-testid="stRadio"]
+[data-testid="stWidgetLabel"] {
+
+    margin-bottom: 12px !important;
+
+    padding-left: 4px;
+}
+
+/* Navigation spacing */
+
+[data-testid="stSidebar"] [data-testid="stRadio"]
+[role="radiogroup"] {
+
+    gap: 5px !important;
+
+    width: 100% !important;
+}
+
+/* Compact navigation buttons */
+
+[data-testid="stSidebar"] [data-testid="stRadio"]
+[role="radiogroup"] label {
+
+    border-radius: 9px !important;
+
+    min-height: 40px !important;
+
+    padding: 9px 12px !important;
+
+    box-sizing: border-box;
+}
+
+/* =========================================
+   PREMIUM LANGUAGE PREFERENCE CARD
+========================================= */
+
+[data-testid="stSidebar"] [data-testid="stSelectbox"] {
+    background: linear-gradient(
+        145deg,
+        rgba(30, 41, 59, 0.75),
+        rgba(15, 23, 42, 0.95)
+    ) !important;
+
+    border: 1px solid rgba(56, 189, 248, 0.20);
+    border-radius: 18px !important;
+    padding: 16px !important;
+    width: 100% !important;
+    box-sizing: border-box;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.20);
+}
+
+/* Language heading */
+
+[data-testid="stSidebar"] [data-testid="stSelectbox"]
+[data-testid="stWidgetLabel"] p {
+    color: #e2e8f0 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+/* Language dropdown */
+
+[data-testid="stSidebar"] [data-testid="stSelectbox"]
+[data-baseweb="select"] > div {
+    background: #0b1120 !important;
+    border: 1px solid #334155 !important;
+    border-radius: 10px !important;
+}
+
+/* =========================================
+   PREMIUM AI ENGINE CARD
+========================================= */
+
+.ai-engine-card {
+    background: linear-gradient(
+        145deg,
+        #142336,
+        #141b30
+    );
+
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 18px;
+    padding: 16px;
+    margin: 8px 0;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.20);
+}
+
+.ai-engine-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ai-engine-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: linear-gradient(
+        135deg, #0891b2, #2563eb
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.ai-engine-title {
+    color: #f1f5f9;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ai-engine-subtitle {
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.ai-engine-divider {
+    height: 1px;
+    background: rgba(148, 163, 184, 0.15);
+    margin: 14px 0;
+}
+
+.ai-engine-description {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.ai-engine-status {
+    color: #38bdf8;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 10px;
+}
